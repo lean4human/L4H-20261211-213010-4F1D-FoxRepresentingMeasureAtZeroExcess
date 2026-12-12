@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p,q$ be positive integers. For every $1\\le i\\le p$ and $1\\le j\\le q$, take real parameters $A_i,B_j>0$ and $a_i,b_j\\ge 0$. Define",
+      "id": "parameter-families",
+      "lean_fragment": "  ∀ (p q : ℕ) (A a : Fin p → ℝ) (B b : Fin q → ℝ),\n    0 < p → 0 < q →\n    (∀ i, 0 < A i) → (∀ j, 0 < B j) →\n    (∀ i, 0 ≤ a i) → (∀ j, 0 ≤ b j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\mu &= \\sum_{j=1}^{q} b_j-\\sum_{i=1}^{p} a_i+\\frac{p-q}{2},\\\\\n\\rho &= \\frac{\\prod_{i=1}^{p} A_i^{A_i}}{\\prod_{j=1}^{q} B_j^{B_j}},\\\\\nP(u) &= \\sum_{i=1}^{p}\\frac{\\exp(-a_i u/A_i)}{1-\\exp(-u/A_i)}\n     - \\sum_{j=1}^{q}\\frac{\\exp(-b_j u/B_j)}{1-\\exp(-u/B_j)}.\n\\end{aligned}\n$$",
+      "id": "excess-radius-and-kernel",
+      "lean_fragment": "    let mu : ℝ :=\n      Finset.univ.sum b - Finset.univ.sum a + ((p : ℝ) - (q : ℝ)) / 2\n    let rho : ℝ :=\n      (Finset.univ.prod fun i => Real.rpow (A i) (A i)) /\n        (Finset.univ.prod fun j => Real.rpow (B j) (B j))\n    let P : ℝ → ℝ := fun u =>\n      (Finset.univ.sum fun i => Real.exp (-(a i * u / A i)) / (1 - Real.exp (-u / A i))) -\n        (Finset.univ.sum fun j => Real.exp (-(b j * u / B j)) / (1 - Real.exp (-u / B j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume\n\n$$\n\\mu=0,\\qquad\n\\sum_{i=1}^{p} A_i=\\sum_{j=1}^{q} B_j,\\qquad\n\\rho\\le 1,\\qquad\nP(u)\\ge 0\\quad\\text{for all }u>0.\n$$\n\nThe scale balance, the upper bound on the scale product and the kernel inequality are the paper’s criterion for logarithmic complete monotonicity of the gamma ratio.",
+      "id": "zero-excess-and-monotonicity",
+      "lean_fragment": "    mu = 0 → Finset.univ.sum A = Finset.univ.sum B → rho ≤ 1 →\n    (∀ u : ℝ, 0 < u → 0 ≤ P u) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the gamma ratio and the left endpoint of the proposed representing measure by\n\n$$\nW(s)=\\frac{\\prod_{i=1}^{p}\\Gamma(A_i s+a_i)}{\\prod_{j=1}^{q}\\Gamma(B_j s+b_j)},\n\\qquad t_0=\\log(1/\\rho).\n$$",
+      "id": "gamma-ratio-and-endpoint",
+      "lean_fragment": "    let gammaRatio : ℂ → ℂ := fun s =>\n      (Finset.univ.prod fun i => Complex.Gamma ((A i : ℂ) * s + (a i : ℂ))) /\n        (Finset.univ.prod fun j => Complex.Gamma ((B j : ℂ) * s + (b j : ℂ)))\n    let kernel : ℝ → ℂ → ℂ := fun z s =>\n      gammaRatio s * Complex.exp (-s * (Real.log z : ℂ))\n    let leftLoop : ℝ → ℝ → ℂ := fun z R =>\n      let horizontalMeasure := (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict\n        (Set.Icc (-R) 1)\n      let verticalMeasure := (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict\n        (Set.Icc (-1) 1)\n      let lower := MeasureTheory.integral horizontalMeasure\n        (fun v : ℝ => kernel z ((v : ℂ) - Complex.I))\n      let vertical := MeasureTheory.integral verticalMeasure\n        (fun v : ℝ => Complex.I * kernel z (1 + (v : ℂ) * Complex.I))\n      let upper := MeasureTheory.integral horizontalMeasure\n        (fun v : ℝ => kernel z ((v : ℂ) + Complex.I))\n      (lower + vertical - upper) / (2 * (Real.pi : ℂ) * Complex.I)\n    let t0 := Real.log (1 / rho)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<z<\\rho$, use the Fox function defined by the left-loop Mellin–Barnes integral.\n\n$$\nH(z)=H_{q,p}^{p,0}\\!\\left(z\\,\\middle|\\,\\begin{matrix}(B,b)\\\\(A,a)\\end{matrix}\\right)\n=\\frac{1}{2\\pi\\mathrm{i}}\\int_{L_-} W(s)\\exp(-s\\log z)\\,ds.\n$$\n\nThe contour is the limit of the oriented path from $-R-\\mathrm{i}$ through $1-\\mathrm{i}$ and $1+\\mathrm{i}$ to $-R+\\mathrm{i}$ as $R\\to+\\infty$.",
+      "id": "oriented-left-loop",
+      "lean_fragment": "    let kernel : ℝ → ℂ → ℂ := fun z s =>\n      gammaRatio s * Complex.exp (-s * (Real.log z : ℂ))\n    let leftLoop : ℝ → ℝ → ℂ := fun z R =>\n      let horizontalMeasure := (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict\n        (Set.Icc (-R) 1)\n      let verticalMeasure := (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict\n        (Set.Icc (-1) 1)\n      let lower := MeasureTheory.integral horizontalMeasure\n        (fun v : ℝ => kernel z ((v : ℂ) - Complex.I))\n      let vertical := MeasureTheory.integral verticalMeasure\n        (fun v : ℝ => Complex.I * kernel z (1 + (v : ℂ) * Complex.I))\n      let upper := MeasureTheory.integral horizontalMeasure\n        (fun v : ℝ => kernel z ((v : ℂ) + Complex.I))\n      (lower + vertical - upper) / (2 * (Real.pi : ℂ) * Complex.I)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that this integral converges to a real nonnegative value for every $0<z<\\rho$",
+      "id": "real-nonnegative-interior-density",
+      "lean_fragment": "    ∃ (mass : ℝ) (H : ℝ → ℝ),\n      0 < mass ∧\n      (∀ z : ℝ, 0 < z → z < rho →\n        0 ≤ H z ∧ Filter.Tendsto (leftLoop z) Filter.atTop (nhds (H z : ℂ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that this integral converges to a real nonnegative value for every $0<z<\\rho$ and that the Bernstein representing measure of $W$ is the sum of a positive endpoint atom and the Fox-function density. More precisely, show that there exists $C>0$, independent of $x$, such that the measure is\n\n$$\nd\\nu(t)=C\\,d\\delta_{t_0}(t)+\\mathbf{1}_{(t_0,\\infty)}(t)\\,H(e^{-t})\\,dt.\n$$",
+      "id": "positive-endpoint-atom-and-density",
+      "lean_fragment": "    let t0 := Real.log (1 / rho)\n    let densityDomain := Set.Ioi t0\n    ∃ (mass : ℝ) (H : ℝ → ℝ),\n      0 < mass ∧\n      (∀ z : ℝ, 0 < z → z < rho →\n        0 ≤ H z ∧ Filter.Tendsto (leftLoop z) Filter.atTop (nhds (H z : ℂ))) ∧\n      ∀ x : ℝ, 0 < x →\n        let integrand : ℝ → ℝ := fun t => Real.exp (-(t * x)) * H (Real.exp (-t))\n        MeasureTheory.IntegrableOn integrand densityDomain MeasureTheory.volume ∧\n          gammaRatio (x : ℂ) =\n            ↑(mass * Real.exp (-(t0 * x)) +\n              MeasureTheory.integral (MeasureTheory.volume.restrict densityDomain) integrand)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\delta_{t_0}$ is unit point mass at $t_0$. For every real $x>0$ the density term in the following Laplace transform is integrable and the identity holds.\n\n$$\nW(x)=C e^{-t_0x}+\\int_{t_0}^{\\infty} e^{-tx}H(e^{-t})\\,dt.\n$$",
+      "id": "weighted-laplace-identity",
+      "lean_fragment": "      ∀ x : ℝ, 0 < x →\n        let integrand : ℝ → ℝ := fun t => Real.exp (-(t * x)) * H (Real.exp (-t))\n        MeasureTheory.IntegrableOn integrand densityDomain MeasureTheory.volume ∧\n          gammaRatio (x : ℂ) =\n            ↑(mass * Real.exp (-(t0 * x)) +\n              MeasureTheory.integral (MeasureTheory.volume.restrict densityDomain) integrand)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-318f21127f95f58f38c091ffbe34ff8378d4b2a4",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture specifies one positive lower endpoint mass and the nonnegative Fox function density given by a left Mellin–Barnes contour. Their Laplace transforms sum to the gamma ratio at every positive real argument.",
+      "credit": "D. B. Karp and E. G. Prilepkina posed Conjecture Two in the April 2015 second version of their preprint. Their motivation is the earlier unit scale formula derived from Nørlund’s expansion.",
+      "motivation": "The positive excess representation in Theorem Seven has a Fox function density. The zero excess case asks how that representation changes when the Bernstein measure also has a point mass at its lower endpoint.",
+      "statement": "Define the gamma ratio and the left endpoint of the proposed representing measure by\n\n$$\nW(s)=\\frac{\\prod_{i=1}^{p}\\Gamma(A_i s+a_i)}{\\prod_{j=1}^{q}\\Gamma(B_j s+b_j)},\n\\qquad t_0=\\log(1/\\rho).\n$$\n\nFor $0<z<\\rho$, use the Fox function defined by the left-loop Mellin–Barnes integral.\n\n$$\nH(z)=H_{q,p}^{p,0}\\!\\left(z\\,\\middle|\\,\\begin{matrix}(B,b)\\\\(A,a)\\end{matrix}\\right)\n=\\frac{1}{2\\pi\\mathrm{i}}\\int_{L_-} W(s)\\exp(-s\\log z)\\,ds.\n$$\n\nThe contour is the limit of the oriented path from $-R-\\mathrm{i}$ through $1-\\mathrm{i}$ and $1+\\mathrm{i}$ to $-R+\\mathrm{i}$ as $R\\to+\\infty$.\n\nShow that this integral converges to a real nonnegative value for every $0<z<\\rho$ and that the Bernstein representing measure of $W$ is the sum of a positive endpoint atom and the Fox-function density. More precisely, show that there exists $C>0$, independent of $x$, such that the measure is\n\n$$\nd\\nu(t)=C\\,d\\delta_{t_0}(t)+\\mathbf{1}_{(t_0,\\infty)}(t)\\,H(e^{-t})\\,dt.\n$$\n\nHere $\\delta_{t_0}$ is unit point mass at $t_0$. For every real $x>0$ the density term in the following Laplace transform is integrable and the identity holds.\n\n$$\nW(x)=C e^{-t_0x}+\\int_{t_0}^{\\infty} e^{-tx}H(e^{-t})\\,dt.\n$$",
+      "title": "Karp–Prilepkina Conjecture on the Fox H Representing Measure at Zero Excess"
+    },
+    "zh": {
+      "contribution": "猜想断言支撑左端点有一个正原子，左回路的 Mellin–Barnes 积分给出非负的 Fox 函数密度。两部分的拉普拉斯变换之和在每个正实参数处等于伽马比。",
+      "credit": "D. B. Karp 与 E. G. Prilepkina 在二零一五年四月的预印本第二版提出猜想二。启发该猜想的单位尺度公式由 Nørlund 的展开导出。",
+      "motivation": "原论文定理七用 Fox 函数密度表示正超额的伽马比。超额为零时，猜想要确定表示测度的密度和支撑左端点的点质量。",
+      "statement": "定义伽马比及所求表示测度的支撑左端点。\n\n$$\nW(s)=\\frac{\\prod_{i=1}^{p}\\Gamma(A_i s+a_i)}{\\prod_{j=1}^{q}\\Gamma(B_j s+b_j)},\n\\qquad t_0=\\log(1/\\rho).\n$$\n\n对 $0<z<\\rho$，采用左回路的 Mellin–Barnes 积分定义 Fox 函数。\n\n$$\nH(z)=H_{q,p}^{p,0}\\!\\left(z\\,\\middle|\\,\\begin{matrix}(B,b)\\\\(A,a)\\end{matrix}\\right)\n=\\frac{1}{2\\pi\\mathrm{i}}\\int_{L_-} W(s)\\exp(-s\\log z)\\,ds.\n$$\n\n回路取从 $-R-\\mathrm{i}$ 经 $1-\\mathrm{i}$ 和 $1+\\mathrm{i}$ 到 $-R+\\mathrm{i}$ 的有向折线，再令 $R\\to+\\infty$。\n\n证明对每个 $0<z<\\rho$，该积分收敛到非负实数，并且 $W$ 的 Bernstein 表示测度由支撑左端点的正原子与 Fox 函数给出的密度相加而成。具体而言，证明存在与 $x$ 无关的常数 $C>0$，使该测度为\n\n$$\nd\\nu(t)=C\\,d\\delta_{t_0}(t)+\\mathbf{1}_{(t_0,\\infty)}(t)\\,H(e^{-t})\\,dt.\n$$\n\n其中 $\\delta_{t_0}$ 是集中在 $t_0$ 的单位点质量。对每个实数 $x>0$，下式的密度项可积，并且拉普拉斯变换恒等式成立。\n\n$$\nW(x)=C e^{-t_0x}+\\int_{t_0}^{\\infty} e^{-tx}H(e^{-t})\\,dt.\n$$",
+      "title": "Karp 与 Prilepkina 的零超额 Fox H 函数表示测度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213010-4F1D-FoxRepresentingMeasureAtZeroExcess",
+  "review_scope": {
+    "boundary_cases": "Zero shifts and unit radius are permitted. The lower endpoint contributes through the atom, and the density conditions are stated on the open support intervals.",
+    "correspondence": {
+      "conclusion": "A positive atom at the lower endpoint and the nonnegative Fox function density give an integrable Laplace representation for every positive real argument.",
+      "correspondence": "The point mass is represented through its Laplace term. Lean restricts Lebesgue measure for the density and uses an oriented three segment contour with the prescribed limit.",
+      "definitions": "Section Three defines the gamma ratio and exponential kernel. Section Four defines the Fox contour integral and restates the radius and excess.",
+      "hypotheses": "The scale balance, upper radius bound and universal kernel inequality express logarithmic complete monotonicity by Theorem Four. The conjecture imposes zero excess.",
+      "reviewer": "site-review-oiUJL6Tnjedz2URe_jBpZSbWF88_qZ9kV-cqYvKLRYU",
+      "scope": "The independent question concerns the full positive scale and nonnegative shift families in the zero excess case. The same preprint poses separate zero count questions.",
+      "source_statement": "Conjecture Two on printed page Fifteen of the second arXiv version asks for the zero excess Bernstein representing measure in the setting of Theorem Seven."
+    },
+    "dependencies": "Theorem Four supplies the logarithmic complete monotonicity criterion, Equation Twenty One the contour convention, and Theorem Seven the motivating positive excess setting. The Lean target uses Mathlib gamma, integration and filter limits.",
+    "domains": "The two index sets are finite and nonempty. The scales and shifts are real, the contour variable is complex, and the kernel and transform conditions use strictly positive real arguments.",
+    "nonvacuity": "One scale equal to one and one shift equal to zero on each side give balanced families, zero excess, unit radius and an identically zero kernel on positive arguments.",
+    "preparer": "site-publication-318f21127f95f58f38c091ffbe34ff8378d4b2a4",
+    "reviewer": "site-review-oiUJL6Tnjedz2URe_jBpZSbWF88_qZ9kV-cqYvKLRYU",
+    "source_sha256": "57f830d8ba17530c559730d0634b8742909aba361ba72d1fbb053f078f199a59",
+    "target_digest": "c97396f1b74068e02cf8dce20267121c71608cb7318027f000d50d7145da708a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. B. Karp",
+      "E. G. Prilepkina"
+    ],
+    "locator": "Section Four, printed page Fifteen, Conjecture Two.",
+    "path": "README.md",
+    "prior_credit": "Karp and Prilepkina posed the conjecture in the cited preprint and credited Nørlund’s expansion for the unit-scale formula that motivated it.",
+    "revision": "318f21127f95f58f38c091ffbe34ff8378d4b2a4",
+    "sha256": "57f830d8ba17530c559730d0634b8742909aba361ba72d1fbb053f078f199a59"
+  },
+  "source_digest": "57f830d8ba17530c559730d0634b8742909aba361ba72d1fbb053f078f199a59",
+  "sources": {
+    "README.md": {
+      "sha256": "57f830d8ba17530c559730d0634b8742909aba361ba72d1fbb053f078f199a59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (A a : Fin p → ℝ) (B b : Fin q → ℝ),\n    0 < p → 0 < q →\n    (∀ i, 0 < A i) → (∀ j, 0 < B j) →\n    (∀ i, 0 ≤ a i) → (∀ j, 0 ≤ b j) →\n    let mu : ℝ :=\n      Finset.univ.sum b - Finset.univ.sum a + ((p : ℝ) - (q : ℝ)) / 2\n    let rho : ℝ :=\n      (Finset.univ.prod fun i => Real.rpow (A i) (A i)) /\n        (Finset.univ.prod fun j => Real.rpow (B j) (B j))\n    let P : ℝ → ℝ := fun u =>\n      (Finset.univ.sum fun i => Real.exp (-(a i * u / A i)) / (1 - Real.exp (-u / A i))) -\n        (Finset.univ.sum fun j => Real.exp (-(b j * u / B j)) / (1 - Real.exp (-u / B j)))\n    mu = 0 → Finset.univ.sum A = Finset.univ.sum B → rho ≤ 1 →\n    (∀ u : ℝ, 0 < u → 0 ≤ P u) →\n    let gammaRatio : ℂ → ℂ := fun s =>\n      (Finset.univ.prod fun i => Complex.Gamma ((A i : ℂ) * s + (a i : ℂ))) /\n        (Finset.univ.prod fun j => Complex.Gamma ((B j : ℂ) * s + (b j : ℂ)))\n    let kernel : ℝ → ℂ → ℂ := fun z s =>\n      gammaRatio s * Complex.exp (-s * (Real.log z : ℂ))\n    let leftLoop : ℝ → ℝ → ℂ := fun z R =>\n      let horizontalMeasure := (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict\n        (Set.Icc (-R) 1)\n      let verticalMeasure := (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict\n        (Set.Icc (-1) 1)\n      let lower := MeasureTheory.integral horizontalMeasure\n        (fun v : ℝ => kernel z ((v : ℂ) - Complex.I))\n      let vertical := MeasureTheory.integral verticalMeasure\n        (fun v : ℝ => Complex.I * kernel z (1 + (v : ℂ) * Complex.I))\n      let upper := MeasureTheory.integral horizontalMeasure\n        (fun v : ℝ => kernel z ((v : ℂ) + Complex.I))\n      (lower + vertical - upper) / (2 * (Real.pi : ℂ) * Complex.I)\n    let t0 := Real.log (1 / rho)\n    let densityDomain := Set.Ioi t0\n    ∃ (mass : ℝ) (H : ℝ → ℝ),\n      0 < mass ∧\n      (∀ z : ℝ, 0 < z → z < rho →\n        0 ≤ H z ∧ Filter.Tendsto (leftLoop z) Filter.atTop (nhds (H z : ℂ))) ∧\n      ∀ x : ℝ, 0 < x →\n        let integrand : ℝ → ℝ := fun t => Real.exp (-(t * x)) * H (Real.exp (-t))\n        MeasureTheory.IntegrableOn integrand densityDomain MeasureTheory.volume ∧\n          gammaRatio (x : ℂ) =\n            ↑(mass * Real.exp (-(t0 * x)) +\n              MeasureTheory.integral (MeasureTheory.volume.restrict densityDomain) integrand)\n",
+    "state": "preparing",
+    "target_digest": "c97396f1b74068e02cf8dce20267121c71608cb7318027f000d50d7145da708a"
+  },
+  "target_id": "proposition"
+}

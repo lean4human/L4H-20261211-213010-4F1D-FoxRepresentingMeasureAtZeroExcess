@@ -24,6 +24,30 @@
           "value": "该猜想确定了平衡伽马比在零超额情形下的 Bernstein 表示测度，给出了支撑端点的原子及用作密度的 Fox 函数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero shifts and unit radius are permitted. The lower endpoint contributes through the atom, and the density conditions are stated on the open support intervals.",
+        "correspondence": {
+          "conclusion": "A positive atom at the lower endpoint and the nonnegative Fox function density give an integrable Laplace representation for every positive real argument.",
+          "correspondence": "The point mass is represented through its Laplace term. Lean restricts Lebesgue measure for the density and uses an oriented three segment contour with the prescribed limit.",
+          "definitions": "Section Three defines the gamma ratio and exponential kernel. Section Four defines the Fox contour integral and restates the radius and excess.",
+          "hypotheses": "The scale balance, upper radius bound and universal kernel inequality express logarithmic complete monotonicity by Theorem Four. The conjecture imposes zero excess.",
+          "reviewer": "site-review-oiUJL6Tnjedz2URe_jBpZSbWF88_qZ9kV-cqYvKLRYU",
+          "scope": "The independent question concerns the full positive scale and nonnegative shift families in the zero excess case. The same preprint poses separate zero count questions.",
+          "source_statement": "Conjecture Two on printed page Fifteen of the second arXiv version asks for the zero excess Bernstein representing measure in the setting of Theorem Seven."
+        },
+        "dependencies": "Theorem Four supplies the logarithmic complete monotonicity criterion, Equation Twenty One the contour convention, and Theorem Seven the motivating positive excess setting. The Lean target uses Mathlib gamma, integration and filter limits.",
+        "domains": "The two index sets are finite and nonempty. The scales and shifts are real, the contour variable is complex, and the kernel and transform conditions use strictly positive real arguments.",
+        "evidence": {
+          "audit_sha256": "1a01c5856ef8932131321ab9e156f70b5d4f443c292a10e769de7212f71c3713",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0075744130a9455974ce4d2a4c112851508b1994da9a5b88ee3076bf0975240"
+        },
+        "nonvacuity": "One scale equal to one and one shift equal to zero on each side give balanced families, zero excess, unit radius and an identically zero kernel on positive arguments.",
+        "preparer": "site-publication-318f21127f95f58f38c091ffbe34ff8378d4b2a4",
+        "reviewer": "site-review-oiUJL6Tnjedz2URe_jBpZSbWF88_qZ9kV-cqYvKLRYU",
+        "source_sha256": "57f830d8ba17530c559730d0634b8742909aba361ba72d1fbb053f078f199a59",
+        "target_digest": "c97396f1b74068e02cf8dce20267121c71608cb7318027f000d50d7145da708a"
+      },
       "source": {
         "authors": [
           "D. B. Karp",
@@ -35,7 +59,7 @@
         "revision": "318f21127f95f58f38c091ffbe34ff8378d4b2a4",
         "sha256": "57f830d8ba17530c559730d0634b8742909aba361ba72d1fbb053f078f199a59"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c97396f1b74068e02cf8dce20267121c71608cb7318027f000d50d7145da708a"
     }
   }
