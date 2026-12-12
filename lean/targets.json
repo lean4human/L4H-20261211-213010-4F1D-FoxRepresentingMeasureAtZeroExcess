@@ -32,8 +32,8 @@
         "locator": "Section Four, printed page Fifteen, Conjecture Two.",
         "path": "README.md",
         "prior_credit": "Karp and Prilepkina posed the conjecture in the cited preprint and credited Nørlund’s expansion for the unit-scale formula that motivated it.",
-        "revision": "9d276a847630cdd04b3764e11839f2a267824ddd",
-        "sha256": "997db00a5a3fcab5130e4b1b0de4183a1e550d0bc84614d24b98bcb2cc76e2cd"
+        "revision": "318f21127f95f58f38c091ffbe34ff8378d4b2a4",
+        "sha256": "57f830d8ba17530c559730d0634b8742909aba361ba72d1fbb053f078f199a59"
       },
       "state": "preparing",
       "target_digest": "c97396f1b74068e02cf8dce20267121c71608cb7318027f000d50d7145da708a"
