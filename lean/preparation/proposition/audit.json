@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admissible family size is one and shifts equal to zero are allowed in both families.",
+      "clause": "parameter-families",
+      "conclusion": "Every admissible parameter tuple is within the scope of the subsequent measure representation.",
+      "definitions": "Each Lean finite type supplies the same entries as the paper’s one based indexing after shifting index labels.",
+      "dependencies": "The mathematical identification uses finite sums and products indexed by the two finite families.",
+      "hypotheses": "Both scale families are strictly positive and both shift families are nonnegative, as in the setup of Section Three.",
+      "nonvacuity": "Families of size one with scale one and shift zero satisfy all four sign constraints.",
+      "quantifiers": "The universal quantifiers cover all two positive family sizes and every real valued tuple on the corresponding finite index set.",
+      "scope_and_credit": "The generalized gamma ratio setup comes from Karp and Prilepkina’s Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lengths are coerced to real numbers before subtraction, so shorter numerator families give the correct signed contribution.",
+      "clause": "excess-radius-and-kernel",
+      "conclusion": "These definitions supply the zero excess condition, the lower support endpoint and the kernel hypothesis in the target.",
+      "definitions": "The excess subtracts the numerator shifts from the denominator shifts and adds half the difference of lengths. The scale product quotient and the numerator minus denominator kernel follow the same order as the paper.",
+      "dependencies": "Use Lemma One and Equation Twelve for the kernel, Theorem Four for the radius and Corollary One for the excess.",
+      "hypotheses": "Positive scales give a positive radius and make the exponential kernel denominators positive at each positive argument.",
+      "nonvacuity": "Identical unit scale tuples with identical shifts give zero excess, unit radius and zero kernel.",
+      "quantifiers": "The quantities are defined for the same universally quantified parameter tuples and the kernel is tested at positive real arguments.",
+      "scope_and_credit": "The definitions in Sections Three and Four retain all scale vectors allowed by the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequalities admit the unit radius and the zero kernel, and the kernel test is on the open positive half line.",
+      "clause": "zero-excess-and-monotonicity",
+      "conclusion": "With these hypotheses the target asserts the representation in the forward direction, as posed in Conjecture Two.",
+      "definitions": "The paper’s logarithmic complete monotonicity condition is expressed by the scale balance, radius bound and kernel inequality together.",
+      "dependencies": "Theorem Four on printed page Seven is the equivalence used to pass from the analytic hypothesis to the Lean parameter conditions.",
+      "hypotheses": "Conjecture Two imposes equality to zero for the excess, and Theorem Four provides the three remaining parameter conditions.",
+      "nonvacuity": "Choosing identical single entry unit scale families gives equality of sums, radius one and a vanishing kernel.",
+      "quantifiers": "The kernel inequality is required at every strictly positive real argument for each tuple.",
+      "scope_and_credit": "Theorem Seven supplies the surrounding representing measure setting and the ensuing conjecture selects zero excess.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit radius gives lower endpoint zero. Positive transform arguments keep all gamma inputs strictly positive, even at zero shifts.",
+      "clause": "gamma-ratio-and-endpoint",
+      "conclusion": "The quotient supplies the contour integrand and the left side of the transform identity, while the endpoint fixes the atom location.",
+      "definitions": "The gamma products retain the paired scale and shift in each entry. The lower endpoint is the real logarithm of the reciprocal scale product quotient.",
+      "dependencies": "The quotient appears at the start of Section Three. The lower endpoint is the bound in Theorem Seven and the atom location in Conjecture Two.",
+      "hypotheses": "Scale positivity makes the radius positive, and the radius upper bound places the lower endpoint in the closed nonnegative half line.",
+      "nonvacuity": "Identical single entry unit scale families yield quotient one on the contour and at positive real transform arguments.",
+      "quantifiers": "The quotient is defined on the complex contour and also evaluated at each positive real transform argument.",
+      "scope_and_credit": "The endpoint and gamma ratio are defined from the original Karp and Prilepkina parameters for each tuple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The horizontal legs lie off the real axis and the vertical leg is to the right of the numerator poles, including a possible pole at zero.",
+      "clause": "oriented-left-loop",
+      "conclusion": "The sum of the lower and vertical integrals minus the upper integral, divided by twice pi times the imaginary unit, gives the required oriented contour integral.",
+      "definitions": "The lower leg runs rightward, the vertical leg has derivative the imaginary unit, and the upper leg runs leftward. The exponential represents the real logarithm branch used at positive arguments.",
+      "dependencies": "Equation Twenty One permits a left loop from the lower left to the upper left. Mathlib restricted integrals parameterize its straight legs.",
+      "hypotheses": "Positive scales and nonnegative shifts place numerator poles on the nonpositive real axis, with the right edge at real part one.",
+      "nonvacuity": "The fixed heights and right edge give admissible segments for every sufficiently large positive cutoff.",
+      "quantifiers": "For every positive argument below the radius the contour integrals are taken as the real cutoff tends to positive infinity.",
+      "scope_and_credit": "This is the left loop from the paper’s Fox definition with admissible heights chosen explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The density condition uses the open interval. The support boundary is treated through the atom in the measure formula.",
+      "clause": "real-nonnegative-interior-density",
+      "conclusion": "The limit gives the Fox density pointwise as a real nonnegative value in the interior of its support.",
+      "definitions": "The target identifies the contour limit with the complex embedding of the real density value.",
+      "dependencies": "Equation Twenty One defines the value through the contour and the representing measure context supplies the nonnegative density requirement.",
+      "hypotheses": "The zero excess and logarithmic complete monotonicity conditions apply throughout the required interior domain.",
+      "nonvacuity": "Positive scales imply positive radius, so the density domain contains half the radius for every admissible tuple.",
+      "quantifiers": "The witness is one real function for each tuple, and its contour limit and sign hold for every argument in the open interval below the radius.",
+      "scope_and_credit": "Conjecture Two concerns this density and its accompanying atom, with the original Fox function notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint singleton has Lebesgue measure zero, and its entire contribution comes from the Dirac term.",
+      "clause": "positive-endpoint-atom-and-density",
+      "conclusion": "The Laplace sum encodes the measure with one positive endpoint point mass and the Fox function density in the interior. Bernstein uniqueness identifies the representing measure.",
+      "definitions": "A unit Dirac mass at the endpoint gives the single exponential Laplace factor. The density term uses Lebesgue measure restricted to the open half line.",
+      "dependencies": "Use the explicit Conjecture Two formula and the Bernstein uniqueness principle cited in the proof of Theorem Seven.",
+      "hypotheses": "The mass must be strictly positive and the Fox density is pointwise nonnegative at all corresponding interior arguments.",
+      "nonvacuity": "Identical unit scale entries allow a positive endpoint atom of mass one even when the interior density is identically zero.",
+      "quantifiers": "The mass and density are existentially quantified before the universal transform argument, so one pair works for all positive arguments.",
+      "scope_and_credit": "The source gives a positive constant independent of the transform argument, while Nørlund’s expansion motivates the unit scale case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integral ranges over the unbounded open half line and the formula places the atom at its lower boundary.",
+      "clause": "weighted-laplace-identity",
+      "conclusion": "The real Laplace sum is embedded into the complex numbers and is equal to the gamma product quotient, with the atom weighted at the endpoint.",
+      "definitions": "The integrand multiplies the density evaluated at the exponential of negative time by the exponential of negative time times the transform argument.",
+      "dependencies": "Theorem Seven explains the exponential change of variable. Conjecture Two adds the atom, and Mathlib integrability states the ordinary weighted Lebesgue obligation.",
+      "hypotheses": "The density is evaluated only above the endpoint, so its exponentially transformed input lies strictly between zero and the radius.",
+      "nonvacuity": "At identical unit scale entries and zero shifts the unit atom gives the transform value one and the zero density is integrable.",
+      "quantifiers": "The weighted density is integrable and the transform identity holds at every strictly positive real argument.",
+      "scope_and_credit": "The target states the general zero excess Laplace representation from the original question on printed page Fifteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0075744130a9455974ce4d2a4c112851508b1994da9a5b88ee3076bf0975240",
+  "repository": "lean4human/L4H-20261211-213010-4F1D-FoxRepresentingMeasureAtZeroExcess",
+  "reviewer_operation": "site-review-oiUJL6Tnjedz2URe_jBpZSbWF88_qZ9kV-cqYvKLRYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question is Conjecture Two on printed page Fifteen of the April 2015 second preprint. It carries forward Theorem Seven’s logarithmically completely monotonic gamma ratio, uses the definition in Equation Twenty One, and changes the excess to zero. The anchored clauses cover the parameter domains, excess, kernel, radius, both parts of the measure, the admissible contour and the transform on every positive real argument. The two separately numbered zero count conjectures pose independent questions.",
+  "source_digest": "57f830d8ba17530c559730d0634b8742909aba361ba72d1fbb053f078f199a59",
+  "target_id": "proposition"
+}
